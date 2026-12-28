@@ -1,34 +1,41 @@
 # Rail-Sync AI
 
-Rail-Sync AI is a railway maintenance planning dashboard that prioritizes work orders and generates weekly maintenance block schedules from railway asset and backlog data.
+A railway maintenance planning and automated block-scheduling system combining a Python **FastAPI** prioritization engine with a **React + Vite + Leaflet** interactive dashboard.
 
-## Project Structure
+## Architecture & Project Structure
 
-- `api.py`, `prioritization_engine.py`, and `block_scheduler.py`: scheduling and prioritization logic
-- `mock_data/`: sample railway asset, backlog, and schedule data
-- `railway-dashboard/`: React and Vite dashboard with the FastAPI integration
+- **`api.py`:** Root FastAPI service exposing endpoints for prioritized defects (`/api/defects`, `/api/defects/summary`), optimized weekly block plans (`/api/schedule/weekly`), and train timetable occupancy (`/api/trains`, `/api/trains/occupancy`).
+- **`prioritization_engine.py`:** 100-point rule-based criticality scoring model (severity, overdue duration, safety impact, system criticality) with an optional Random Forest cross-validation layer.
+- **`block_scheduler.py`:** Priority-first greedy maintenance block scheduler that identifies free track occupancy gaps across `COA` timetables and groups section tasks.
+- **`generate_mock_data.py` & `mock_data/`:** Synthetic railway maintenance datasets (`TMS`, `SMMS`, `TDMS`, and `COA` timetables).
+- **`railway-dashboard/`:** Standalone React + Vite + Tailwind + Leaflet frontend paired with `railway-dashboard/main.py` for interactive visualization.
 
-## Run the Dashboard
+## Running Locally
 
-Start the API from the dashboard directory:
+### 1. Root Prioritization & Scheduling API
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate | macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python generate_mock_data.py   # optional: regenerate mock datasets
+uvicorn api:app --reload --port 8000
+```
+
+### 2. Interactive Dashboard (`railway-dashboard/`)
+
+Backend:
 
 ```bash
 cd railway-dashboard
+pip install -r requirements.txt
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-In a second terminal, start the frontend:
+Frontend (in a second terminal):
 
 ```bash
 cd railway-dashboard
 npm install
 npm run dev
-```
-
-Open the local URL printed by Vite in your browser.
-
-## Generate Mock Data
-
-```bash
-python generate_mock_data.py
 ```
