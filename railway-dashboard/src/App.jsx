@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Activity, AlertTriangle, CheckCircle, Clock, Map as MapIcon, Settings, Train } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Activity, AlertTriangle, CheckCircle, Clock, Map as MapIcon, Train } from 'lucide-react';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css'; // This is critical for the map to look right!
 

@@ -2,6 +2,14 @@
 
 A railway maintenance planning and automated block-scheduling system combining a Python **FastAPI** prioritization engine with a **React + Vite + Leaflet** interactive dashboard.
 
+## Screenshots
+
+### Live War Room Dashboard
+![Rail-Sync AI Live War Room](docs/war-room.png)
+
+### GIS Map View
+![Rail-Sync AI GIS Map View](docs/gis-map.png)
+
 ## Architecture & Project Structure
 
 - **`api.py`:** Root FastAPI service exposing endpoints for prioritized defects (`/api/defects`, `/api/defects/summary`), optimized weekly block plans (`/api/schedule/weekly`), and train timetable occupancy (`/api/trains`, `/api/trains/occupancy`).
